@@ -23,7 +23,7 @@
   --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
   --c-spirit:#d08f3c; --c-liqueur:#b9588d; --c-bitter:#c9463c; --c-syrup:#e9a3bb;
   --c-cordial:#a98dde; --c-citrus:#e0cf52; --c-juice:#ec8c4b; --c-soda:#8fc6db;
-  --c-dairy:#ece1c6; --c-foam:#f5f2ea; --c-tea:#a07a48; --c-premix:#d9a548; --c-other:#84918b;
+  --c-dairy:#ece1c6; --c-foam:#f5f2ea; --c-tea:#a07a48; --c-premix:#d9a548; --c-other:#84918b; --c-wine:#8e2040;
   color-scheme:dark;
 }
 @media (prefers-color-scheme: light){
@@ -466,8 +466,17 @@ drinks: [
   {id:'passion-bergamot', cat:'lemonade', name:'Passion-Bergamot', ing:['Маракуя пюре-40','Монін бергамот-15','SP лайм-15','Кордіал улун-30','Содова-100','Бамбук-1','Чіпс лайм-1'], method:'Білд', glass:'Хайбол', garnish:'Лист бамбуку, чіпс лайм'},
   {id:'kiwi-aloe', cat:'lemonade', name:'Kiwi-Aloe', ing:['•Монін ківі-15','Огірок-20','•Кордіал улун-30','SP лайм-30'], method:'Білд', glass:'Хайбол', garnish:'Огірок', premix:'kiwi-mix'},
 
+  {id:'apple-celery', cat:'lemonade', isNew:true, name:'Яблуко-селера', ing:['Пюре яблуко-селера-50','SP лимон-20','Вода газована-250'], note:'У техкарті просто «супер джус 20» — лайм чи лимон, уточнити.'},
+  {id:'blueberry-lavender', cat:'lemonade', isNew:true, name:'Чорниця-лаванда', ing:['Пюре чорниця-лаванда-50','SP лимон-20','Вода газована-250'], note:'У техкарті просто «супер джус 20» — лайм чи лимон, уточнити.'},
+
+  // ---- Глінтвейн
+  {id:'mulled-red', cat:'hot', isNew:true, name:'Глінтвейн', ing:['Вино столове-150','Пюре глінтвейн-50'], note:'У меню й чеку підписуємо як напій на основі глінтвейну.'},
+  {id:'mulled-white', cat:'hot', isNew:true, name:'Білий глінтвейн', ing:['Вино біле-150','Сироп кленовий пряний-30','Апельсин-30г (2 дольки)'],
+    steps:['Змішати вино і сироп.','Видавити дольки апельсина в напій і кинути їх у ємність.','Підігріти, дати трохи постояти.','Перелити в бокал через сито.']},
+
   // ---- Чаї
-  {id:'tea-raspberry', cat:'tea', name:'Малиновий', ing:['Кордіал малина-70','Сік ананас-100','Лимон-40','М’ята-10','Чай «Нахабний фрукт»-5г']},
+  {id:'tea-rasp-ginger', cat:'tea', name:'Малина-імбир-шипшина', ing:['Пюре малина-імбир-шипшина-70','М’ята-5г','Чай «Нахабний фрукт»-5г']},
+  {id:'tea-orange-pomegranate', cat:'tea', isNew:true, name:'Помаранч-Гранат', ing:['Пюре помаранч-гранат-50','Апельсин-40г','Розмарин гілка-5г'], note:'Розмарин докуплять — поки його може не бути на барі.'},
   {id:'tea-oblepikha', cat:'tea', name:'Обліпиха-Імбир-Маракуя', ing:['Пюре обліпиха-150','Фреш імбир-50','Монін маракуя-50','Апельсин-40','Чай чорний-5г','Сік апельсин-100'], note:'Фреш імбир — у техкарті позначено «ще старий».'},
   {id:'tea-tropical', cat:'tea', name:'Тропічний', ing:['Монін манго-35','Маракуя пюре-70','М’ята-10','Апельсин-20','Лайм-20','Зелений чай з саусепом-5г']},
   {id:'tea-citrus', cat:'tea', name:'Цитрусовий', ing:['Монін мандарин-30','Монін бергамот-30','Сік апельсиновий-100','Лимон-15','Лайм-15','Апельсин-30','Зелений чай-5г','Кордіал лемонграс-50']},
@@ -530,9 +539,9 @@ facts: [
   {id:'sangrita', cat:'prep', q:'Які консерванти йдуть у Sangrita?', a:'Сорбат і бензоат', w:['Тільки сорбат','Тільки бензоат','Лимонна кислота']},
   {id:'sangrita', cat:'prep', q:'Хто запікає перець для Sangrita?', a:'Кухар', w:['Бармен на зміні','Перець не запікають','Купуємо готовий']},
   {id:'sj-lemon', cat:'prep', q:'Як знімати цедру для SP (суперджусу)?', a:'Без альбедо', w:['Разом з альбедо','З цілого лимона з м’якоттю','Тертою на дрібній тертці']},
-  {id:'tea-raspberry', cat:'tea', q:'Скільки грамів китайського чаю?', a:'7 г', w:['5 г','6 г','10 г']},
-  {id:'tea-raspberry', cat:'tea', q:'Скільки грамів фруктового чаю?', a:'6 г', w:['5 г','7 г','8 г']},
-  {id:'tea-raspberry', cat:'tea', q:'Скільки грамів асортиментного чаю?', a:'5 г', w:['6 г','7 г','4 г']},
+  {id:'tea-rasp-ginger', cat:'tea', q:'Скільки грамів китайського чаю?', a:'7 г', w:['5 г','6 г','10 г']},
+  {id:'tea-rasp-ginger', cat:'tea', q:'Скільки грамів фруктового чаю?', a:'6 г', w:['5 г','7 г','8 г']},
+  {id:'tea-rasp-ginger', cat:'tea', q:'Скільки грамів асортиментного чаю?', a:'5 г', w:['6 г','7 г','4 г']},
   {id:'kabocha', cat:'cocktail', q:'Ціна Кабочі в меню?', a:'310', w:['280','290','320']},
   {id:'monkey', cat:'cocktail', q:'Ціна Monkey Business в меню?', a:'320', w:['280','290','310']},
   {id:'purple-haze', cat:'cocktail', q:'Ціна Purple Haze в меню?', a:'280', w:['290','310','320']},
@@ -547,7 +556,7 @@ const DC = {
   'gin-tonic':'#d6ebe4',kafka:'#e6cf94',oli:'#ee8b8b','pink-panther':'#f3a6c2',jojo:'#f5a04a','soju-tonic':'#f1e7a6',
   midori:'#8ccf62',muzyka:'#cfe5a6',mcfly:'#e9e2b0',kabocha:'#e88a2e',monkey:'#f0d46a','purple-haze':'#7d3f8f','irish-velvet':'#d9a047',
   'raspberry-coconut':'#ea6f8f','soda-punch':'#e7c58a','lemongrass-lychee':'#e5eaa8','passion-bergamot':'#f4b844','kiwi-aloe':'#a9d36a',
-  'tea-raspberry':'#c8465a','tea-oblepikha':'#f08a24','tea-tropical':'#f2b83a','tea-citrus':'#f0a23a','tea-moroccan':'#8a5a2e',
+  'tea-rasp-ginger':'#c4423c','tea-orange-pomegranate':'#d9482e','apple-celery':'#cfe0a0','blueberry-lavender':'#6a4c9c','mulled-red':'#7a1830','mulled-white':'#e8d59a','tea-oblepikha':'#f08a24','tea-tropical':'#f2b83a','tea-citrus':'#f0a23a','tea-moroccan':'#8a5a2e',
   'americano-mix':'#a52a2a','drago-mix':'#e2558a',
   'simple-syrup':'#f1ece0','vanilla-syrup':'#efe2c0','sj-lemon':'#f2e27a','sj-lime':'#cfe27a','passion-puree':'#f2b13c',
   'raspberry-cordial':'#c8304e','oblepiha-puree':'#f08a24','oolong-cordial':'#c99a52','lemongrass-cordial':'#e3e2a0',
@@ -556,11 +565,12 @@ const DC = {
 };
 
 /* ============================================================ */
-const CATS = {cocktail:'Коктейлі', lemonade:'Лимонади', tea:'Чаї', premix:'Премікси', prep:'Заготовки'};
-const CAT_ORDER = ['cocktail','lemonade','tea','premix','prep'];
+const CATS = {cocktail:'Коктейлі', lemonade:'Лимонади', hot:'Глінтвейн', tea:'Чаї', premix:'Премікси', prep:'Заготовки'};
+const CAT_ORDER = ['cocktail','lemonade','hot','tea','premix','prep'];
 const FAM = [
   ['foam',/ізіфоам/],
-  ['soda',/содов|тонік|garda|брют|ігрист/],
+  ['soda',/содов|тонік|garda|брют|ігрист|газован/],
+  ['wine',/^вино/],
   ['dairy',/вершк|молок/],
   ['premix',/^премікс|soda punch/],
   ['cordial',/кордіал/],
@@ -572,8 +582,8 @@ const FAM = [
   ['spirit',/distil|джин|gin|ром|rum|текіл|соджу|soju|бурбон|screwball|дербі|горілк|мескаль|dead man|tullamore/],
   ['tea',/чай|улун|еспресо/],
 ];
-const FAM_LBL = {spirit:'міцне', liqueur:'лікер', bitter:'вермут / біттер', syrup:'сироп', cordial:'кордіал', citrus:'кисле', juice:'сік / пюре', soda:'газоване', dairy:'молочне', foam:'піна', tea:'чай / кава', premix:'премікс', other:'інше'};
-const FAM_INK = {spirit:'#1d1408', liqueur:'#fff', bitter:'#fff', syrup:'#2a0f18', cordial:'#fff', citrus:'#262005', juice:'#2a1405', soda:'#0d2430', dairy:'#2a2414', foam:'#2a2a24', tea:'#fff', premix:'#1d1408', other:'#fff'};
+const FAM_LBL = {wine:'вино', spirit:'міцне', liqueur:'лікер', bitter:'вермут / біттер', syrup:'сироп', cordial:'кордіал', citrus:'кисле', juice:'сік / пюре', soda:'газоване', dairy:'молочне', foam:'піна', tea:'чай / кава', premix:'премікс', other:'інше'};
+const FAM_INK = {wine:'#fff', spirit:'#1d1408', liqueur:'#fff', bitter:'#fff', syrup:'#2a0f18', cordial:'#fff', citrus:'#262005', juice:'#2a1405', soda:'#0d2430', dairy:'#2a2414', foam:'#2a2a24', tea:'#fff', premix:'#1d1408', other:'#fff'};
 const NONLIQ = /ізіфоам|чіпс|бамбук|лист|м.ята|огірок|^попкорн|вата|пудра|троянд|оливк|паприк|сіль|сублім|лайм\/|гвоздик|кориц|бадьян/;
 const PREP_LINK = [
   [/^sp\s*лимон|суперджус\s*лимон|^с\.\s*лимон/i,'sj-lemon'], [/^sp\s*лайм|суперджус\s*лайм/i,'sj-lime'],
@@ -631,13 +641,13 @@ function groupOf(it, g){
   const n = g.name.toLowerCase();
   if (it.cat === 'tea') {
     if (g.fam === 'tea' || /гвоздик|кориц|бадьян/.test(n)) return 'brew';
-    if (g.fam === 'citrus' || /м.ята/.test(n)) return 'fresh';
+    if (g.fam === 'citrus' || /м.ята|розмарин/.test(n)) return 'fresh';
     return 'base';
   }
   if (g.fam === 'foam') return 'foam';
   if (g.fam === 'tea' || g.fam === 'dairy') return 'juice';
   if (g.num == null || NONLIQ.test(n)) return 'decor';
-  if (['spirit','liqueur','bitter','premix'].includes(g.fam)) return 'alc';
+  if (['spirit','liqueur','bitter','premix','wine'].includes(g.fam)) return 'alc';
   if (['syrup','cordial'].includes(g.fam)) return 'sweet';
   if (g.fam === 'citrus') return 'sour';
   if (g.fam === 'soda') return 'top';
@@ -658,7 +668,7 @@ const photoOf = it => it && PHOTOS.has(it.id) ? `img/${it.id}.jpg` : null;
 const photoHTML = (it, cls='') => `<img class="${cls}" src="${photoOf(it)}" alt="${esc(it.name)}" loading="lazy" decoding="async" width="800" height="600">`;
 const dcOf = it => DC[it.id] || (it.for && DC[it.for[0]]) || '#c9a35a';
 
-const isLiquid = (it,g) => ['cocktail','lemonade','premix'].includes(it.cat) && g.num != null && !NONLIQ.test(g.name.toLowerCase());
+const isLiquid = (it,g) => ['cocktail','lemonade','hot','premix'].includes(it.cat) && g.num != null && !NONLIQ.test(g.name.toLowerCase());
 const fmt = n => String(n).replace('.', ',');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => s.toLowerCase().replace(/[^a-zа-яіїєґ0-9]/g,'');
@@ -666,7 +676,7 @@ const shuffle = a => { for (let i=a.length-1;i>0;i--){ const j=Math.random()*(i+
 const sample = (a,n) => shuffle([...a]).slice(0,n);
 const uniq = a => [...new Set(a)];
 const pick = a => a[Math.random()*a.length|0];
-const isDrink = it => it.cat === 'cocktail' || it.cat === 'lemonade';
+const isDrink = it => it.cat === 'cocktail' || it.cat === 'lemonade' || it.cat === 'hot';
 const hasFoam = it => it.ing.some(g => g.fam === 'foam');
 
 /* ---------- storage (per viewer) ---------- */
@@ -712,7 +722,7 @@ function glassKeyOf(str){
 function glassKey(it){
   if (it.cat === 'tea') return 'cup';
   if (it.cat === 'premix' || it.cat === 'prep') return 'bottle';
-  return glassKeyOf(it.glass) || 'rocks';
+  return glassKeyOf(it.glass) || (it.cat === 'hot' ? 'mulled' : 'rocks');
 }
 
 /* ---------- garnish drawings ---------- */
@@ -927,7 +937,7 @@ function openDetail(id){
   if (it.note) html += `<div class="block note">${esc(it.note)}</div>`;
   if (it.cat === 'tea') html += `<div class="block note">${RAW.notes.tea}</div>`;
   if (it.cat === 'prep') html += `<div class="block note">${RAW.notes.prep}</div>`;
-  html += `<div class="d-actions">${['cocktail','lemonade','premix'].includes(it.cat)?`<button class="btn primary" data-build="${it.id}">Зібрати по пам’яті</button>`:''}<button class="btn" data-card="${it.id}">Вчити картку</button></div></div>`;
+  html += `<div class="d-actions">${['cocktail','lemonade','hot','premix'].includes(it.cat)?`<button class="btn primary" data-build="${it.id}">Зібрати по пам’яті</button>`:''}<button class="btn" data-card="${it.id}">Вчити картку</button></div></div>`;
   panel.innerHTML = html;
   sheet.hidden = false; document.body.classList.add('locked');
   panel.scrollTop = 0;
@@ -1195,7 +1205,7 @@ function startQuiz(){ Z.list = buildQuiz(); Z.i = 0; Z.score = 0; Z.picked = nul
 /* ---------- BUILD ---------- */
 const B = {cats:new Set(['cocktail','lemonade']), item:null, pool:[], picked:{}, glass:'', method:'', checked:false, scored:false};
 function newBuild(id){
-  const cand = ITEMS.filter(i => B.cats.has(i.cat) && ['cocktail','lemonade','premix'].includes(i.cat));
+  const cand = ITEMS.filter(i => B.cats.has(i.cat) && ['cocktail','lemonade','hot','premix'].includes(i.cat));
   const it = id ? BY[id] : (cand.length ? pick(cand.filter(i => i.id !== B.item?.id)) || cand[0] : null);
   B.item = it; B.picked = {}; B.glass = ''; B.method = ''; B.checked = false; B.scored = false;
   if (!it) return;
@@ -1225,7 +1235,7 @@ function renderBuild(){
   if (!B.item || !B.cats.has(B.item.cat)) newBuild();
   const it = B.item;
   const head = `<div class="view-head"><div><h2>Збери напій</h2><p>Обери інгредієнти з набору, впиши граммовки — бокал наповнюється на очах. Потім перевір.</p></div>
-    <div class="chips">${['cocktail','lemonade','premix'].map(c=>`<button class="chip" data-bcat="${c}" aria-pressed="${B.cats.has(c)}">${CATS[c]}</button>`).join('')}</div></div>`;
+    <div class="chips">${['cocktail','lemonade','hot','premix'].map(c=>`<button class="chip" data-bcat="${c}" aria-pressed="${B.cats.has(c)}">${CATS[c]}</button>`).join('')}</div></div>`;
   if (!it) { el.innerHTML = head + '<p class="empty">Обери хоча б одну категорію.</p>'; return; }
   const truth = Object.fromEntries(it.ing.map(g => [g.name, g]));
   const picked = Object.keys(B.picked);
@@ -1256,7 +1266,7 @@ function renderBuild(){
   const pct = Math.max(0, Math.round(pts / max * 100));
   el.innerHTML = head + `<div class="bd-head" style="--dc:${dcOf(it)}"><div class="bd-left"><div class="bd-title"><p class="eyebrow">${CATS[it.cat]} · збери</p><h3>${esc(it.name)}</h3></div>
       <div class="bd-ctrl"><select id="b-pick" data-bsel="pick" aria-label="Обрати інший напій">
-        ${ITEMS.filter(i=>B.cats.has(i.cat)&&['cocktail','lemonade','premix'].includes(i.cat)).map(i=>`<option value="${i.id}" ${i.id===it.id?'selected':''}>${esc(i.name)}</option>`).join('')}</select>
+        ${ITEMS.filter(i=>B.cats.has(i.cat)&&['cocktail','lemonade','hot','premix'].includes(i.cat)).map(i=>`<option value="${i.id}" ${i.id===it.id?'selected':''}>${esc(i.name)}</option>`).join('')}</select>
       <button class="btn" data-act="bnew">Випадковий</button></div></div>
       <div class="bd-live" id="b-live">${liveGlass()}</div></div>
     <div class="bd-grid">
